@@ -3,10 +3,17 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="text-scale" content="scale" />
     <meta name="Description" content="Starter App for hydro-js" />
     <title>hydro-js App</title>
 
     <link rel="preload" href="app/" as="fetch" type="text/html" crossorigin />
+    <link
+      rel="preload"
+      href="@public/splash.webp"
+      as="image"
+      fetchpriority="high"
+    />
     <link
       rel="modulepreload"
       href="@shared/workerCode.js"
@@ -19,12 +26,31 @@
     <meta name="theme-color" content="#24272d" />
 
     <script type="module">
+      import { h, render } from "hydro-js";
       import fetchAndRender from "./@shared/fetchHTML.js";
       import { observe } from "progressive-picture";
 
       observe();
 
-      fetchAndRender({ url: "app/", shouldRender: true });
+      function loadApp() {
+        fetchAndRender({
+          url: "app/",
+          shouldRender: true,
+          errorHandler: () =>
+            render(
+              <main class="center m-auto text-center text-white">
+                <p role="alert">The app could not be loaded.</p>
+                <button type="button" class="underline" onclick={loadApp}>
+                  Try again
+                </button>
+              </main>,
+              "main.center",
+              false,
+            ),
+        });
+      }
+
+      loadApp();
       if (navigator.serviceWorker && process.env.NODE_ENV === "production")
         navigator.serviceWorker.register("sw.js", { type: "module" });
     </script>

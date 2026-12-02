@@ -1,21 +1,10 @@
 <script type="module">
-  import {
-    html,
-    h,
-    render,
-    ternary,
-    reactive,
-    getValue,
-    unset,
-  } from "hydro-js";
+  import { html, h, render } from "hydro-js";
   document.head.append(
     <link rel="preload" href="link/" as="fetch" type="text/html" crossorigin />,
   );
   import fetchHTML from "../@shared/fetchHTML.js";
 
-  const Link = reactive(
-    fetchHTML({ url: "link/", errorHandler: () => unset(Link) }),
-  );
   render(
     <main class="center m-auto text-center">
       <picture>
@@ -23,6 +12,7 @@
           class="mb-6 rounded-none object-contain sm:rounded-3xl"
           src="@public/splash-preview.webp"
           data-src="@public/splash.webp"
+          fetchpriority="high"
           height="350"
           width="623"
           alt=""
@@ -30,10 +20,35 @@
         />
       </picture>
       <h1 class="text-white">Edit app/index.html and save to reload!</h1>
-      {ternary(Link, () => html`${getValue(Link)}`, <p>Loading ...</p>)}
+      <div id="link-content">
+        <p>Loading ...</p>
+      </div>
     </main>,
     "main.center",
+    false,
   );
+
+  async function loadLink() {
+    const container = document.getElementById("link-content");
+    const content = await fetchHTML({ url: "link/", errorHandler: () => {} });
+    if (typeof content === "string") {
+      render(html`${content}`, container);
+      return;
+    }
+
+    render(
+      <div id="link-content">
+        <p role="alert">The link could not be loaded.</p>
+        <button type="button" class="text-white underline" onclick={loadLink}>
+          Try again
+        </button>
+      </div>,
+      container,
+      false,
+    );
+  }
+
+  loadLink();
 </script>
 
 <script type="module">
