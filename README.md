@@ -28,13 +28,6 @@ Serve the application over HTTPS and configure the hosting platform to apply
 verifying HTTPS for the intended host. Add `includeSubDomains` only after
 verifying every subdomain.
 
-Trusted Types is report-only because Hydro parses HTML strings with protected
-DOM APIs. Before enforcing it, migrate those sinks to a framework-compatible,
-restricted policy and test the app and worker in all supported browsers. To
-collect reports, configure a real reporting endpoint on the host and add its
-`Reporting-Endpoints` entry and `report-to` directive to the report-only
-policy. Do not use a pass-through default policy.
-
 The service worker uses bounded network-first caches for pages, scripts, styles,
 workers, and images. Previously visited resources can be used offline; a first
 visit still needs a network connection.
