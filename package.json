@@ -30,7 +30,7 @@
     "cssnano": "^10.2.0",
     "cssnano-preset-advanced": "^10.0.0",
     "eslint": "^10.17.0",
-    "globals": "^17.15.0",
+    "globals": "^17.15.1",
     "html-bundle": "^6.8.0",
     "node-json-minify": "^3.0.0",
     "parse5": "^8.1.1",
